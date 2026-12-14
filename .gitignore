@@ -1,0 +1,6 @@
+/build/
+/.cache/
+*.dSYM/
+.DS_Store
+input.txt
+.env
