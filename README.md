@@ -23,6 +23,17 @@ warm-up tests. It's safe to rerun.
 - **Ubuntu or Debian** · If tools are missing, the script runs `apt-get update`
   and `apt-get install clang build-essential` using `sudo` when needed.
 
+## VS Code
+
+1. Open the repository root in VS Code (`code .` from the terminal).
+2. Install the recommended [Microsoft C/C++ extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode.cpptools)
+   on each machine. If you miss the prompt, search Extensions for `@recommended`.
+3. Press **Cmd+Shift+B** on macOS or **Ctrl+Shift+B** on Linux to build and run Day 00.
+
+The workspace uses C++20 for IntelliSense and formats C++ files on save using
+[`.clang-format`](.clang-format). Makefile recipes use literal tabs. The terminal
+commands work without any editor extensions.
+
 ## Run the starter
 
 ```sh
@@ -84,13 +95,8 @@ climbs can already overflow an `int`.
 
 ## Debugging
 
-In VS Code, press **Cmd+Shift+B** to build and run the sample. The recommended
-**clangd** extension adds completions and compiler diagnostics. The terminal
-commands work without extensions.
-
 To watch each move, add this line just after `altitude += change;` and run
-`make run`. The tests read standard output, so diagnostic messages on
-`std::cerr` won't change your answers.
+`make run`. Messages on `std::cerr` stay separate from answers on `std::cout`.
 
 ```cpp
 std::cerr << "move by " << change << ", now at " << altitude << '\n';
@@ -126,8 +132,9 @@ std::cerr << "move by " << change << ", now at " << altitude << '\n';
 | `cpp.md` | C++ syntax and common surprises for Python and Java developers |
 | `setup.sh` | Install missing build tools and verify the starter |
 | `Makefile` | Build, run and test commands |
-| `compile_flags.txt` | Language version and warnings shared by Clang and clangd |
-| `.clang-format` | C++ formatting rules for clangd and `xcrun clang-format` |
-| `.vscode/extensions.json` | Recommended editor extensions |
+| `compile_flags.txt` | Language version and compiler warnings for Clang |
+| `.clang-format` | C++ formatting rules for VS Code and clang-format |
+| `.vscode/extensions.json` | Recommended C/C++ extension |
+| `.vscode/settings.json` | C++20 IntelliSense, format on save and Makefile tabs |
 | `.vscode/tasks.json` | Day 00 build and run task |
 | `.gitignore` | Excludes builds, personal inputs and local environment files |
