@@ -2,8 +2,9 @@
 
 ## Read the starter
 
-Open [solution.cpp](day00/src/solution.cpp). Here's the same function signature
-in three languages.
+Open [solution.cpp](day00/src/solution.cpp) for the calculation and
+[main.cpp](day00/src/main.cpp) for input and output. Here's the same function
+signature in three languages.
 
 ```python
 def final_altitude(changes: list[int]) -> int:
@@ -40,7 +41,7 @@ a signed integer at least 64 bits wide.
 
 In Python, assigning a list to another variable gives you two names for the same
 list. Java does the same with an `ArrayList`. Predict what the following prints.
-You can paste it inside `main` and run `make run`.
+You can paste it inside `main` in [main.cpp](day00/src/main.cpp) and run `make run`.
 
 ```cpp
 std::vector<int> a = {3, 8};

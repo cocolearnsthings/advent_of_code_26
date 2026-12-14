@@ -33,5 +33,5 @@ if ! command -v make >/dev/null || ! command -v clang++ >/dev/null ||
 fi
 
 echo "Rebuilding Day 00 and checking the warm-up."
-make -B test DAY=day00
+make -B build test DAY=day00
 echo "Setup complete. Run make run to try the sample."

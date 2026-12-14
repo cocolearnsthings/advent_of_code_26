@@ -1,7 +1,8 @@
 # Advent of Code 2026 · C++20
 
-Start with **Day 00, the sleigh altimeter**. It's a short practice puzzle. All your
-edits go in [solution.cpp](day00/src/solution.cpp). The [C++ field guide](cpp.md)
+Start with **Day 00, the sleigh altimeter**. Write your functions in
+[solution.cpp](day00/src/solution.cpp) and print their results in
+[main.cpp](day00/src/main.cpp). The [C++ field guide](cpp.md)
 explains the syntax using Python and Java equivalents.
 
 ## Set up a new machine
@@ -25,13 +26,31 @@ warm-up tests. It's safe to rerun.
 ## Run the starter
 
 ```sh
-make run
-make test
+make run DAY=day00
+make part2
 ```
 
-The starter prints `1` and passes six cases. Make recompiles when you edit the
+Day 00 prints `1`, `6` and `5` on separate lines. Make recompiles when you edit the
 source. To try a different flight, run `make build` and then
 `printf '3 -5 4\n' | ./build/day00`.
+
+## How the tests work
+
+Both executables use the functions declared in [solution.hpp](day00/src/solution.hpp)
+and defined in [solution.cpp](day00/src/solution.cpp). Each has its own `main()`.
+
+- `make run` builds `build/day00` with [main.cpp](day00/src/main.cpp), reads the
+  sample file and prints your answers.
+- `make test` builds `build/day00-tests` with [test_solution.cpp](day00/tests/test_solution.cpp)
+  and calls `final_altitude` directly. Try adding a case inside `test_final_altitude()`.
+
+```cpp
+assert(final_altitude({3, -5, 4}) == 2);
+```
+
+`assert` comes from `<cassert>`. If the condition is false, the test program
+stops and reports the expression and line number. The Makefile uses `-UNDEBUG`
+to keep assertions enabled. Run `make run` to check your printed output separately.
 
 ## Day 00 · The sleigh altimeter
 
@@ -49,20 +68,15 @@ and rerun `make test`. What type did the compiler infer?
 
 **Part 1** · What's the highest altitude reached, including the start?
 
-1. Above `main`, write `long long highest_altitude(const std::vector<int>& changes)`.
-   Use the warm-up as a pattern. Keep track of the current altitude and the best
-   one so far. What should happen if every move goes down?
-2. In `main`, copy the `std::cout` line below itself and call your new function on
-   the second line. Keep the original output.
-3. Run `make part1`. The sample should print `1` and `6` on separate lines.
+`highest_altitude` tracks the current altitude and the best one so far.
+What should happen if every move goes down? Run `make part1` to check the
+warm-up and Part 1.
 
 **Part 2** · Which move first took the sleigh **strictly below** zero?
 
-1. Add `int first_below_ground(const std::vector<int>& changes)` above `main`.
-   Count moves from **1**. Return **0** if the sleigh never goes below zero.
-   Try a range-based loop with a counter and an early `return`.
-2. Print the result on a third line. Run `make part2` to check all three answers.
-   The sample reaches zero on move 4 and goes below it on move **5**.
+`first_below_ground` counts moves from **1** and returns **0** if the sleigh
+never goes below zero. The sample reaches zero on move 4 and goes below it
+on move **5**. Run `make part2` to check all three functions.
 
 Input consists of at most a million whitespace-separated 32-bit signed integers.
 An empty flight gives three zeros. Use `long long` for altitudes. Two large
@@ -87,24 +101,28 @@ std::cerr << "move by " << change << ", now at " << altitude << '\n';
 1. Create the folder and copy the starter while the destination is new.
 
    ```sh
-   mkdir -p day01/src
-   cp -n day00/src/solution.cpp day01/src/solution.cpp
+   mkdir -p day01/src day01/tests
+   cp -n day00/src/solution.hpp day00/src/solution.cpp day00/src/main.cpp day01/src/
+   cp -n day00/tests/test_solution.cpp day01/tests/
    touch day01/example.txt
    ```
 
-2. Paste the sample into `day01/example.txt`. Replace the sleigh functions,
-   output and input parsing as needed. Run `make run DAY=day01`.
+2. Paste the sample into `day01/example.txt`. Update the declarations, functions,
+   input parsing and tests for the puzzle. Run `make run DAY=day01` and
+   `make test DAY=day01`.
 3. Save personal input in `day01/input.txt` and run
    `make run DAY=day01 INPUT=day01/input.txt`. Git ignores files named `input.txt`.
-   The tests and editor build task here are for Day 00.
+   The editor build task defaults to Day 00.
 
 ## Files
 
 | Path | Purpose |
 | --- | --- |
+| `day00/src/solution.hpp` | Function declarations shared by the program and tests |
 | `day00/src/solution.cpp` | Working example and your two functions |
+| `day00/src/main.cpp` | Read moves and print answers |
 | `day00/example.txt` | Sample flight |
-| `day00/tests/test_solution.sh` | Feeds the executable six flights and checks its output by stage |
+| `day00/tests/test_solution.cpp` | Six assertions per function, grouped by stage |
 | `cpp.md` | C++ syntax and common surprises for Python and Java developers |
 | `setup.sh` | Install missing build tools and verify the starter |
 | `Makefile` | Build, run and test commands |
