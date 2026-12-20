@@ -1,5 +1,6 @@
 #include "common/input.hpp"
 #include <fstream>
+#include <sstream>
 #include <stdexcept>
 #include <string>
 #include <vector>
@@ -26,4 +27,14 @@ std::vector<std::string> read_lines(const std::string& file_path) {
         lines.push_back(trim(current));
     }
     return lines;
+}
+
+std::string read_file(const std::string& file_path) {
+    std::ifstream file(file_path);
+    if (!file) {
+        throw std::runtime_error("could not open input file: " + file_path);
+    }
+    std::ostringstream contents;
+    contents << file.rdbuf();
+    return contents.str();
 }
