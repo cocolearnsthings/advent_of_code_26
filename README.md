@@ -42,16 +42,19 @@ make part2
 ```
 
 Day 00 prints `1`, `6` and `5` on separate lines. Make recompiles when you edit the
-source. To try a different flight, run `make build` and then
-`printf '3 -5 4\n' | ./build/day00`.
+source. To try a different flight, edit `day00/example.txt` and run `make run` again.
+
+Each program opens its own input file by a path relative to the repository root,
+such as `day00/example.txt`. Start `make run` from the repository root so that
+the path resolves.
 
 ## How the tests work
 
 Both executables use the functions declared in [solution.hpp](day00/src/solution.hpp)
 and defined in [solution.cpp](day00/src/solution.cpp). Each has its own `main()`.
 
-- `make run` builds `build/day00` with [main.cpp](day00/src/main.cpp), reads the
-  sample file and prints your answers.
+- `make run` builds `build/day00` with [main.cpp](day00/src/main.cpp) and each other
+  `.cpp` file in `day00/src/`. The program reads the sample file and prints your answers.
 - `make test` builds `build/day00-tests` with [test_solution.cpp](day00/tests/test_solution.cpp)
   and calls `final_altitude` directly. Try adding a case inside `test_final_altitude()`.
 
@@ -116,8 +119,8 @@ std::cerr << "move by " << change << ", now at " << altitude << '\n';
 2. Paste the sample into `day01/example.txt`. Update the declarations, functions,
    input parsing and tests for the puzzle. Run `make run DAY=day01` and
    `make test DAY=day01`.
-3. Save personal input in `day01/input.txt` and run
-   `make run DAY=day01 INPUT=day01/input.txt`. Git ignores files named `input.txt`.
+3. Save personal input in `day01/input.txt`, open that file in `main.cpp`, and run
+   `make run DAY=day01`. Git ignores files named `input.txt`.
    The editor build task defaults to Day 00.
 
 ## Files
@@ -129,10 +132,12 @@ std::cerr << "move by " << change << ", now at " << altitude << '\n';
 | `day00/src/main.cpp` | Read moves and print answers |
 | `day00/example.txt` | Sample flight |
 | `day00/tests/test_solution.cpp` | Six assertions per function, grouped by stage |
+| `common/input.hpp` | Declarations of the input functions that all days share |
+| `common/input.cpp` | Read the lines of a file and trim whitespace |
 | `cpp.md` | C++ syntax and common surprises for Python and Java developers |
 | `setup.sh` | Install missing build tools and verify the starter |
 | `Makefile` | Build, run and test commands |
-| `compile_flags.txt` | Language version and compiler warnings for Clang |
+| `compile_flags.txt` | Language version, include path and compiler warnings for Clang |
 | `.clang-format` | C++ formatting rules for VS Code and clang-format |
 | `.vscode/extensions.json` | Recommended C/C++ extension |
 | `.vscode/settings.json` | C++20 IntelliSense, format on save and Makefile tabs |
