@@ -35,12 +35,20 @@ void compare_implementations(const std::string& file_path) {
 }
 
 void show_most_common(const std::string& file_path) {
-    MostCommonAndProduct common = most_common_and_product(file_path);
+    const MostCommonAndProduct common = most_common_and_product(file_path);
+
+    std::cout << "\nMost Common\n";
 
     for (std::string_view item : common.most_common) {
         std::cout << " * " << item << "\n";
     }
-    std::cout << "\nProduct:\n" << common.product << "\n";
+    std::cout << "\nMost Common Product:\n" << common.most_common_product << "\n";
+
+    std::cout << "\nLeast Common\n";
+    for (std::string_view item : common.least_common) {
+        std::cout << " * " << item << "\n";
+    }
+    std::cout << "\nLeast Common Product:\n" << common.least_common_product << "\n";
 }
 
 int main() {
@@ -50,7 +58,6 @@ int main() {
         compare_implementations(file);
 
         // no tests this time :) just raw dogging the prints
-        std::cout << "\nMost Common\n";
         show_most_common(file);
     } catch (const std::exception& e) {
         std::cerr << "error: " << e.what() << '\n';
