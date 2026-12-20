@@ -1,42 +1,46 @@
-// Mirrors day00/tests/test_solution.cpp.
-
 #include "../src/solution.hpp"
+#include "common/test_util.hpp"
+#include <exception>
 #include <iostream>
-#include <stdexcept>
 #include <string>
 #include <string_view>
 
-// Throws std::logic_error if distance_travelled(program) is not equal to expected.
-// The message of the error shows the program, the result and the expected value.
-void expect_distance(const std::string& program, long long expected) {
-    const long long actual = distance_travelled(program);
-    if (actual != expected) {
-        throw std::logic_error("distance_travelled(\"" + program + "\") returned " +
-                               std::to_string(actual) + ". Expected " + std::to_string(expected) +
-                               ".");
-    }
+void test_part1() {
+    expect_equal(distance_travelled("obbvb"), 16, "obbvb: got {}, expected {}");
+    expect_equal(distance_travelled("roygbv"), 11, "roygbv: got {}, expected {}");
+    expect_equal(distance_travelled("vbgyor"), 30, "vbgyor: got {}, expected {}");
+    expect_equal(distance_travelled("vvvvvv"), 35, "vvvvvv: got {}, expected {}");
 }
 
-void test_part1() {
-    expect_distance("obbvb", 16);
-    expect_distance("roygbv", 11);
-    expect_distance("vbgyor", 30);
-    expect_distance("vvvvvv", 35);
+void test_part2() {
+    expect_equal(find_longest_path("rybryb"), LongPath{"rrbbyy", 32},
+                 "rybryb: got {}, expected {}");
+    expect_equal(find_longest_path("vrvbvg"), LongPath{"rvvvbg", 33},
+                 "vrvbvg: got {}, expected {}");
+    expect_equal(find_longest_path("groovyyoyo"), LongPath{"rvgyyyoooo", 55},
+                 "groovyyoyo: got {}, expected {}");
+    expect_equal(find_longest_path("roygbvroygbvroygbv"), LongPath{"rrrvvvbbbgggyyyooo", 103},
+                 "roygbvroygbvroygbv: got {}, expected {}");
 }
 
 int main(int argc, char *argv[]) {
     if (argc != 2) {
-        std::cerr << "Expected one stage. Use test or part1.\n";
+        std::cerr << "Expected one stage. Use test, part1 or part2.\n";
         return 1;
     }
     std::string_view stage = argv[1];
-    if (stage != "test" && stage != "part1") {
-        std::cerr << "Unknown stage '" << stage << "'. Use test or part1.\n";
+    if (stage != "test" && stage != "part1" && stage != "part2") {
+        std::cerr << "Unknown stage '" << stage << "'. Use test, part1 or part2.\n";
         return 1;
     }
 
     try {
-        test_part1();
+        if (stage == "test" || stage == "part1") {
+            test_part1();
+        }
+        if (stage == "test" || stage == "part2") {
+            test_part2();
+        }
     } catch (const std::exception& error) {
         std::cerr << "FAILED: " << error.what() << '\n';
         return 1;

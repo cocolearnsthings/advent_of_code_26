@@ -105,6 +105,21 @@ To watch each move, add this line just after `altitude += change;` and run
 std::cerr << "move by " << change << ", now at " << altitude << '\n';
 ```
 
+To stop the program on a line and examine the variables, use the VS Code debugger.
+
+1. Install the recommended CodeLLDB extension.
+2. Click to the left of a line number to set a breakpoint.
+3. Keep a file of the day open, such as `day01/src/solution.cpp`. The debugger uses the
+   day of the open file.
+4. In the Run and Debug panel, select `Debug the day of the open file` to debug `main.cpp`,
+   or `Debug the tests of the day of the open file` to debug `test_solution.cpp`.
+   Press `F5`. VS Code builds the day and stops on your breakpoint.
+5. Press `F10` to step over a line, `F11` to step into a function, and `F5` to continue.
+
+For the watch panel to work, prefix with `/nat` and do not use `;` as the watcher takes expressions:
+```cpp
+/nat distance_between(current, next)
+```
 ## Starting a puzzle day
 
 1. Create the folder and copy the starter while the destination is new.
@@ -121,7 +136,7 @@ std::cerr << "move by " << change << ", now at " << altitude << '\n';
    `make test DAY=day01`.
 3. Save personal input in `day01/input.txt`, open that file in `main.cpp`, and run
    `make run DAY=day01`. Git ignores files named `input.txt`.
-   The editor build task defaults to Day 00.
+   The editor build task and the debugger use the day of the open file.
 
 ## Files
 
@@ -139,7 +154,8 @@ std::cerr << "move by " << change << ", now at " << altitude << '\n';
 | `Makefile` | Build, run and test commands |
 | `compile_flags.txt` | Language version, include path and compiler warnings for Clang |
 | `.clang-format` | C++ formatting rules for VS Code and clang-format |
-| `.vscode/extensions.json` | Recommended C/C++ extension |
+| `.vscode/extensions.json` | Recommended C/C++ and CodeLLDB extensions |
 | `.vscode/settings.json` | C++20 IntelliSense, format on save and Makefile tabs |
-| `.vscode/tasks.json` | Day 00 build and run task |
+| `.vscode/tasks.json` | Build and run task and debug build tasks for the day of the open file |
+| `.vscode/launch.json` | Debugger configurations for the program and the tests of the day of the open file |
 | `.gitignore` | Excludes builds, personal inputs and local environment files |

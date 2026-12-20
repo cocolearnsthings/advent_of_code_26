@@ -1,0 +1,22 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug the day of the open file",
+      "type": "lldb",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/debug",
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "Build the day of the open file for debugging"
+    },
+    {
+      "name": "Debug the tests of the day of the open file",
+      "type": "lldb",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/debug-tests",
+      "args": ["test"],
+      "cwd": "${workspaceFolder}",
+      "preLaunchTask": "Build the tests of the day of the open file for debugging"
+    }
+  ]
+}

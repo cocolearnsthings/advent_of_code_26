@@ -2,11 +2,25 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Build and run day 00",
+      "label": "Build and run the day of the open file",
       "type": "process",
       "command": "make",
-      "args": ["run"],
+      "args": ["run", "FILE=${relativeFile}"],
       "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "Build the day of the open file for debugging",
+      "type": "process",
+      "command": "make",
+      "args": ["debug", "FILE=${relativeFile}"],
+      "problemMatcher": "$gcc"
+    },
+    {
+      "label": "Build the tests of the day of the open file for debugging",
+      "type": "process",
+      "command": "make",
+      "args": ["debug-tests", "FILE=${relativeFile}"],
       "problemMatcher": "$gcc"
     }
   ]
