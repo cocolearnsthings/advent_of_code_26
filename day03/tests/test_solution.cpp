@@ -84,9 +84,87 @@ void test_part1() {
     }
 }
 
+const std::vector<Example> rotated_examples = {
+    {.grid = R"(
+#...#
+.....
+.....
+.....
+#...#
+)",
+     .squares = 1},
+    {.grid = R"(
+.#...
+....#
+.....
+#....
+...#.
+)",
+     .squares = 1},
+    {.grid = R"(
+..#..
+.....
+#...#
+.....
+..#..
+)",
+     .squares = 1},
+    {.grid = R"(
+....#..
+.......
+#......
+.......
+......#
+.......
+..#....
+)",
+     .squares = 1},
+    {.grid = R"(
+#..#..#
+.......
+.......
+#..#..#
+.......
+.......
+#..#..#
+)",
+     .squares = 6},
+    {.grid = R"(
+..#....
+....#..
+.#....#
+...#...
+#....#.
+..#....
+....#..
+)",
+     .squares = 6},
+    {.grid = R"(
+#.###
+.##.#
+##.##
+.#.#.
+.##.#
+)",
+     .squares = 5},
+    {.grid = R"(
+#######
+#######
+#######
+#######
+#######
+#######
+#######
+)",
+     .squares = 196},
+};
+
 void test_part2() {
-    std::cerr << "[dummy] day03 part2 has no examples. Add them to test_part2 in "
-                 "day03/tests/test_solution.cpp.\n";
+    for (const Example& example : rotated_examples) {
+        const std::string input = example.grid.substr(1);
+        const std::string message = "part2: got {}, expected {} for this grid:\n" + input;
+        expect_equal(part2(input), example.squares, message);
+    }
 }
 
 int main(int argc, char *argv[]) {
