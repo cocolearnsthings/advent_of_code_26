@@ -36,5 +36,5 @@ std::string read_file(const std::string& file_path) {
     }
     std::ostringstream contents;
     contents << file.rdbuf();
-    return contents.str();
+    return trim(contents.str());
 }
