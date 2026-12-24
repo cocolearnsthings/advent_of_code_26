@@ -13,7 +13,8 @@ struct Example {
 
 const std::vector<Example> part1_examples = {
     {.input = "[9] [*9] [/2] [1->9] [oct] [bksp]", .answer = 4268}};
-const std::vector<Example> part2_examples = {};
+const std::vector<Example> part2_examples = {
+    {.input = "[9] [*9] [/2] [1->9] [oct] [bksp]", .answer = 35332647}};
 
 void test_part1() {
     for (const Example& example : part1_examples) {
